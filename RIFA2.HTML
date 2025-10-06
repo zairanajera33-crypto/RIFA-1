@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de Rifa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffb347, #ffcc33);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    form {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      color: #ff6600;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+    input, select {
+      width: 90%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background-color: #ff6600;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #e65c00;
+    }
+    .success {
+      display: none;
+      color: green;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="rifaForm">
+    <h2>Formulario de Rifa</h2>
+
+    <label for="nombre">Nombre completo:</label>
+    <input type="text" id="nombre" name="nombre" required>
+
+    <label for="correo">Correo electrónico:</label>
+    <input type="email" id="correo" name="correo" required>
+
+    <label for="numero">Número de boleto:</label>
+    <input type="number" id="numero" name="numero" min="1" max="1000" required>
+
+    <label for="premio">Selecciona tu premio favorito:</label>
+    <select id="premio" name="premio" required>
+      <option value="">--Selecciona--</option>
+      <option value="Tablet">Tablet</option>
+      <option value="Audífonos">Audífonos</option>
+      <option value="Smartwatch">Smartwatch</option>
+      <option value="Tarjeta de regalo">Tarjeta de regalo</option>
+    </select>
+
+    <button type="submit">Participar</button>
+    <p class="success" id="mensaje">🎉 ¡Registro exitoso! ¡Buena suerte!</p>
+  </form>
+
+  <script>
+    const scriptURL = ?+'https://script.google.com/macros/s/AKfycbwA7lnoKkuykSqL9bUq-Wjq1pHfeDdXza0-dFGYPwCl7kf3-2MuM_HyrXSI70WgMzQ5/exec'; // ← pega aquí tu enlace de Apps Script
+    const form = document.getElementById('rifaForm');
+    const mensaje = document.getElementById('mensaje');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const data = {
+        nombre: form.nombre.value,
+        correo: form.correo.value,
+        numero: form.numero.value,
+        premio: form.premio.value
+      };
+      fetch(scriptURL, { method: 'POST', body: JSON.stringify(data) })
+        .then(res => {
+          mensaje.style.display = 'block';
+          form.reset();
+        })
+        .catch(err => alert('Error al enviar los datos'));
+    });
+  </script>
+
+</body>
+</html>
